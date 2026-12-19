@@ -1,4 +1,6 @@
 import { HashRouter, Route, Routes } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+
 import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -7,6 +9,7 @@ function PlaceholderPage({ title }: { title: string }) {
   return (
     <section>
       <h1 className="h3">{title}</h1>
+      {/* Placeholder */}
       <p className="text-muted">Coming in the next commit.</p>
     </section>
   );
@@ -18,7 +21,7 @@ export default function App() {
     <HashRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<PlaceholderPage title="Home" />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/books" element={<PlaceholderPage title="Catalog" />} />
           <Route
             path="/books/:id"
