@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from "react-router-dom";
 import HomePage from "./pages/HomePage";
+import BooksPage from "./pages/BooksPage";
 
 import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -22,7 +23,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/books" element={<PlaceholderPage title="Catalog" />} />
+          <Route path="/books" element={<BooksPage />} />
           <Route
             path="/books/:id"
             element={<PlaceholderPage title="Book Details" />}
