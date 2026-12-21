@@ -4,6 +4,7 @@ import BooksPage from "./pages/BooksPage";
 import BookDetailPage from "./pages/BookDetailPage";
 import BookCreatePage from "./pages/BookCreatePage";
 import BookEditPage from "./pages/BookEditPage";
+import LoansPage from "./pages/LoansPage";
 import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -36,6 +37,7 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/books/new" element={<BookCreatePage />} />
             <Route path="/books/:id/edit" element={<BookEditPage />} />
+            <Route path="/loans" element={<LoansPage />} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />
