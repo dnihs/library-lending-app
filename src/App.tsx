@@ -1,8 +1,9 @@
 import { HashRouter, Route, Routes } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import BooksPage from "./pages/BooksPage";
-import BookDetailPage from './pages/BookDetailPage';
-
+import BookDetailPage from "./pages/BookDetailPage";
+import BookCreatePage from "./pages/BookCreatePage";
+import BookEditPage from "./pages/BookEditPage";
 import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -31,19 +32,10 @@ export default function App() {
             element={<PlaceholderPage title="Librarian Login" />}
           />
 
+          {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
-            <Route
-              path="/books/new"
-              element={<PlaceholderPage title="Add Book" />}
-            />
-            <Route
-              path="/books/:id/edit"
-              element={<PlaceholderPage title="Edit Book" />}
-            />
-            <Route
-              path="/loans"
-              element={<PlaceholderPage title="Active Loans" />}
-            />
+            <Route path="/books/new" element={<BookCreatePage />} />
+            <Route path="/books/:id/edit" element={<BookEditPage />} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />
