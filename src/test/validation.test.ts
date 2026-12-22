@@ -66,7 +66,7 @@ describe("validation helpers", () => {
     expect(pastErrors.dueDate).toBeDefined();
 
     const validErrors = validateBorrowForm(
-      { borrowerName: "Priya Sharma", dueDate: "2026-12-30" },
+      { borrowerName: "Amal Kumara", dueDate: "2026-12-30" },
       "2026-12-20",
     );
     expect(hasFormErrors(validErrors)).toBe(false);

@@ -4,17 +4,19 @@ import { useAuthStore } from "../store/useAuthStore";
 
 // Route guard that protects librarian-only routes and enforce token expiry
 export default function ProtectedRoute() {
-    const session = useAuthStore((state) => state.session);
-    const checkSession = useAuthStore((state) => state.checkSession);
-    const location = useLocation();
+  const session = useAuthStore((state) => state.session);
+  const checkSession = useAuthStore((state) => state.checkSession);
+  const location = useLocation();
 
-    useEffect(() => {
-        checkSession();
-    }, [checkSession, location.pathname]);
+  // Recheck token expiry on mount and whenever the protected route changes
+  useEffect(() => {
+    checkSession();
+  }, [checkSession, location.pathname]);
 
-    if (!session) {
-        return <Navigate to="/login" replace state={{ from: location }} />;
-    }
+  // Redirect logged out users to login while remembering the page they tried to visit
+  if (!session) {
+    return <Navigate to="/login" replace state={{ from: location }} />;
+  }
 
-    return <Outlet />;
+  return <Outlet />;
 }

@@ -16,10 +16,12 @@ export const useToastStore = create<ToastStoreState>((set) => ({
   message: "",
   variant: "success",
 
+  // Open a toast notification that stays across route changes
   showToast: (message, variant = "success") => {
     set({ show: true, message, variant });
   },
 
+  // Hide the toast while keeping its text until the fade-out finishes
   hideToast: () => {
     set({ show: false });
   },

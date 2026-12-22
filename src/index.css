@@ -1,3 +1,13 @@
+:root {
+  --bs-link-color: #0a58ca;
+  --bs-link-hover-color: #084298;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #0a58ca;
+  --bs-btn-border-color: #0a58ca;
+}
+
 body {
   margin: 0;
   min-height: 100vh;

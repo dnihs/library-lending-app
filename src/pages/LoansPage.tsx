@@ -25,6 +25,7 @@ export default function LoansPage() {
 
   const borrowedBooks = books.filter((book) => book.status === "borrowed");
 
+  // Return selected book using Zustand store and clear modal
   const handleReturnConfirm = async () => {
     if (!returnTarget) return;
     setIsSubmitting(true);
