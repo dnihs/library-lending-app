@@ -18,7 +18,7 @@ export default function Layout() {
 
   const isAuthenticated = session !== null;
 
-  // Check and verify the stored session is vaild on navigating routes
+  // Check and verify the stored session is valid on navigating routes
   useEffect(() => {
     checkSession();
   }, [checkSession, location.pathname]);

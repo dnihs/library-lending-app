@@ -91,7 +91,7 @@ export default function BookDetailPage() {
     setShowBorrowModal(true);
   };
 
-  // Delete book from Zustand state and notify the user nd return to catalog
+  // Delete book from Zustand state and notify the user and return to catalog
   const handleDeleteConfirm = async () => {
     setIsSubmitting(true);
     setActionError(null);
@@ -110,7 +110,7 @@ export default function BookDetailPage() {
     }
   };
 
-  // Mark the book as availale
+  // Mark the book as available
   const handleReturnConfirm = async () => {
     setIsSubmitting(true);
     setActionError(null);

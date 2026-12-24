@@ -10,7 +10,7 @@ export function useBookFilters(books: Book[]) {
   const [selectedStatus, setSelectedStatus] = useState("all");
   const [sortBy, setSortBy] = useState<SortOption>("title-asc");
 
-  // Set filtring to only re runs when inputs change
+  // Set filtering to only re runs when inputs change
   const filteredBooks = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 

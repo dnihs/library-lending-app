@@ -70,7 +70,7 @@ export default function BookForm({
     return touched[field] || submitAttempted ? errors[field] : undefined;
   };
 
-  // Prevent browser submit, confrim valid and pass data to parent page
+  // Prevent browser submit, confirm valid and pass data to parent page
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitAttempted(true);
