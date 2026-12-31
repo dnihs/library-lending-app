@@ -15,7 +15,7 @@ Public visitors can browse, search, filter, and inspect the library catalog, and
 ## 1. Setup and Installation
 
 ### Prerequisites
-- **Node.js 20+** with **npm**
+- **Node.js 24+** with **npm**
 
 ### Install Dependencies
 ```bash
@@ -40,7 +40,7 @@ npm install
 
 ### Vitest Configuration and Test Coverage
 
-Tests are written with **Vitest** and **React Testing Library** (`@testing-library/jest-dom`, `@testing-library/user-event`, and `jsdom`).
+Tests are written with **Vitest** and **React Testing Library** (`@testing-library/jest-dom`, `@testing-library/user-event`, and `jsdom`) with 17 passing tests across 6 suites.
 
 - **Configuration:** `vite.config.ts` sets `environment: 'jsdom'`, `setupFiles: './src/test/setup.ts'`, and `globals: true`. `src/test/setup.ts` registers `@testing-library/jest-dom/vitest`.
 
@@ -147,11 +147,11 @@ The catalog dataset is stored at `public/data/books.json` and contains **12 real
 
 I used React, TypeScript, Vite, Bootstrap 5, React Router and Zustand to build the Library Book Lending Desk for this coursework. I selected the library book lending domain because it could have a public catalog, which anyone could browse, and an authenticated area to allow librarian(s) to insert, delete, update and lend books, without adding further user roles to the project.
 
-I encountered several issues while working on this assignment, including deploying to GitHub which proved to be challenging, due to full page refreshes on sub-routes breaking, and relative paths of the json file and the svg image being potentially problematic in a static host, solved by switching to HashRouter, and using the base URL of Vite for asset paths. Another difficulty I encountered was ESLint complaining about invoking Date.now() in order to determine if the session was still valid, this was addressed by ensuring that session validations were performed within a useEffect. Lastly I struggled to render the active loans view appropriately on a 375px wide mobile device becuase the tables would need horizontal scrolling, this was solved by stacking cards on mobile view.
+I encountered several issues while working on this assignment, including deploying to GitHub which proved to be challenging, due to full page refreshes on sub-routes breaking, and relative paths of the json file and the svg image being potentially problematic in a static host, solved by switching to HashRouter, and using the base URL of Vite for asset paths. Another difficulty I encountered was ESLint complaining about invoking Date.now() in order to determine if the session was still valid, this was addressed by ensuring that session validations were performed within a useEffect. Lastly I struggled to render the active loans view appropriately on a 375px wide mobile device because the tables would need horizontal scrolling, this was solved by stacking cards on mobile view.
 
-One of the major lessons I learned during this coursework is how easy it is to maintain a React app when state is kept in the right place. Using Zustand for shared catalog and login state made it possible. Setting up Vitest and React Testing Library tests also made me pay more  attention towards edge cases like invalid forms and expired sessions. As further improvements, I would use a real backend API so the data can be saved even after refresh, and I would add pagination to the catalogs.
+One of the major lessons I learned during this coursework is how easy it is to maintain a React app when state is kept in the right place. Using Zustand for shared catalog and login state made it possible. Setting up Vitest and React Testing Library tests also made me pay more attention towards edge cases like invalid forms and expired sessions. As further improvements, I would use a real backend API so the data can be saved even after refresh, and I would add pagination to the catalog.
 
-The demo token is stored in `sessionStorage` with a one-hour expiry for simulated login, allowing refreshing the tab without immediately logging librarians out. Also, because JavaScript on the page can still read `sessionStorage`, it is vulnerable to Cross-Site Scripting (XSS) attacks in a real app,  and to prevent that the backend should issue cookies with `HttpOnly`, `Secure`, and `SameSite` attributes. I used AI tools (Gemini 4) during development to help plan the structure, review my code, documentation  and debug ESLint and Vitest setup issues, while the writing, testing, and checking the final application was done by myself.
+The demo token is stored in `sessionStorage` with a one-hour expiry for simulated login, allowing refreshing the tab without immediately logging librarians out. Also, because JavaScript on the page can still read `sessionStorage`, it is vulnerable to Cross-Site Scripting (XSS) attacks in a real app,  and to prevent that the backend should issue cookies with `HttpOnly`, `Secure`, and `SameSite` attributes. I used AI tools (Gemini 4) during development to help plan the structure, review my code, documentation and debug ESLint and Vitest setup issues, while the writing, testing, and checking the final application was done by myself.
 
 ---
 
@@ -159,5 +159,5 @@ The demo token is stored in `sessionStorage` with a one-hour expiry for simulate
 
 - In accordance with Section 14 of the coursework specification;
   - **Tools Used:** Gemini 4.
-  - **Purpose:** Used as a learning and planning aid to break down coursework requirements, design the folder and state-management structure, generate the sample catalog dataset (`public/data/books.json`) and placeholder cover SVG (`public/images/book-cover-default.svg`), review and refine TypeScript/React component and Vitest test patterns, documentation structure and troubleshoot ESLint (`react-hooks/purity`) and GitHub Pages (`HashRouter` / `BASE_URL`) configuration issues.
+  - **Purpose:** Used as a learning and planning aid to break down coursework requirements, design the folder and state-management structure, generate the sample catalog dataset (`public/data/books.json`) and placeholder cover SVG (`public/images/book-cover-default.svg`), review and refine TypeScript/React component and Vitest test patterns, documentation planning, structure and troubleshoot ESLint (`react-hooks/purity`) and GitHub Pages (`HashRouter` / `BASE_URL`) configuration issues.
   - **Rough Proportion Influenced:** Roughly 35-40% of the submitted code (primarily sample data, initial boilerplate/validation drafts, and test patterns) was influenced by AI guidance, excluding standard Vite/React/Bootstrap template scaffolding. Every file was manually entered, formatted, linted, tested, committed incrementally, and verified by me.
