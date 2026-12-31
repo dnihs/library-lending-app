@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" width="240" height="320" role="img"
+    aria-label="Default book cover">
+    <rect width="240" height="320" rx="12" fill="#1e3a5f" />
+    <rect x="18" y="18" width="204" height="284" rx="8" fill="#2b4f7e" stroke="#9ec5fe"
+        stroke-width="2" />
+    <rect x="18" y="18" width="20" height="284" rx="4" fill="#152c4a" />
+    <rect x="62" y="76" width="128" height="14" rx="4" fill="#e9ecef" />
+    <rect x="62" y="102" width="96" height="10" rx="4" fill="#cfe2ff" />
+    <circle cx="126" cy="186" r="36" fill="#0d6efd" opacity="0.25" />
+    <path d="M104 170h44v34h-44z" fill="none" stroke="#ffffff" stroke-width="3"
+        stroke-linejoin="round" />
+    <line x1="126" y1="170" x2="126" y2="204" stroke="#ffffff" stroke-width="3" />
+    <rect x="74" y="254" width="104" height="8" rx="4" fill="#9ec5fe" opacity="0.8" />
+</svg>
